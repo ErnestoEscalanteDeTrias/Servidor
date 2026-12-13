@@ -5,8 +5,8 @@ import org.example.model.Excusa;
 import java.util.List;
 
 public interface ExcusaDao {
-    List<Excusa> consutaBasica();
-    List<Excusa> consutaLikeBetween();
-    List<Excusa> consutaIsNull();
-    List<Excusa> consutaAvanzada();
+    List<Excusa> consultantBasic();
+    List<Excusa> consultantLikeBetween();
+    List<Excusa> consultantIsNull();
+    List<Excusa> consultantAvanzada();
 }

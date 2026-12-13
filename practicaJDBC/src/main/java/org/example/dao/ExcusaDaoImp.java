@@ -12,7 +12,7 @@ import java.util.List;
 
 public class ExcusaDaoImp implements ExcusaDao{
     @Override
-    public List<Excusa> consutaBasica() {
+    public List<Excusa> consultantBasic() {
         List<Excusa> excusas = new ArrayList<>();
 
         String sql = "select alumno, excusa, dias_retraso, nivel_drama from excusa_entrega order by nivel_drama desc";
@@ -37,7 +37,7 @@ public class ExcusaDaoImp implements ExcusaDao{
     }
 
     @Override
-    public List<Excusa> consutaLikeBetween() {
+    public List<Excusa> consultantLikeBetween() {
 
         String sql = "SELECT * " +
                      "FROM excusa_entrega " +
@@ -49,7 +49,7 @@ public class ExcusaDaoImp implements ExcusaDao{
     }
 
     @Override
-    public List<Excusa> consutaIsNull() {
+    public List<Excusa> consultantIsNull() {
 
         String sql = "SELECT * " +
                      "FROM excusa_entrega " +
@@ -60,8 +60,15 @@ public class ExcusaDaoImp implements ExcusaDao{
     }
 
     @Override
-    public List<Excusa> consutaAvanzada() {
-        return List.of();
+    public List<Excusa> consultantAvanzada() {
+
+        String sql = "SELECT * " +
+                "FROM excusa_entrega " +
+                "WHERE (nivel_drama >=8 AND credibilidad <=3) " +
+                "OR (dias_retraso BETWEEN 2 AND 5 AND excusa LIKE '%perro%') " +
+                "ORDER BY dias_retraso DESC";
+
+        return listaSegunSentencia(sql);
     }
 
     private List<Excusa> listaSegunSentencia(String sql){
